@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, Float, DateTime, ForeignKey, String, Boolean
+from sqlalchemy import Column, Integer, Float, DateTime, ForeignKey, Boolean
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 from app.core.database import Base
@@ -39,9 +39,6 @@ class Telemetria(Base):
     procesado_ia = Column(Boolean, default=False)
     anomalia_detectada = Column(Boolean, default=False)
     
-    # JSON original recibido del hardware (utilizado para trazabilidad)
-    raw_payload = Column(String(2000), nullable=True)
-
     # Relación bidireccional con el modelo de Dispositivo
     dispositivo = relationship("Dispositivo", back_populates="telemetrias")
 

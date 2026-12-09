@@ -16,11 +16,9 @@ class Dispositivo(Base):
     # Marcamos usuario_id
     usuario_id = Column(Integer, ForeignKey("usuarios.id"), nullable=True)
     
-    # Nombre y MAC address
+    # Nombre
     nombre = Column(String(150), nullable=True)
-    mac_address = Column(String(17), unique=True, index=True, nullable=True)
     
-    descripcion = Column(String(500), nullable=True)
     ubicacion = Column(String(255), nullable=True)
     is_active = Column(Boolean, default=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())

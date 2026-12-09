@@ -45,13 +45,6 @@ class TelemetriaCreate(BaseModel):
         description="Frecuencia de la red eléctrica en Hertz (Hz).",
     )
     
-    # Cadena opcional para almacenar el JSON crudo original enviado por el hardware (para trazabilidad y auditoría)
-    raw_payload: Optional[str] = Field(
-        default=None,
-        max_length=2000,
-        description="Cadena JSON original cruda enviada por el dispositivo para auditoría.",
-    )
-
     @field_validator("voltaje", "corriente")
     @classmethod
     def must_be_finite(cls, v: float, info) -> float:
