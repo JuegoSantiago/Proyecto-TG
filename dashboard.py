@@ -381,7 +381,7 @@ st.markdown("""
     [data-testid="stMetricValue"] * { color: #0B0B0B !important; }
 
     /* Líneas y separadores en negro */
-    hr { border-color: #111111 !important; opacity: .85; }
+    hr { border-color: var(--text-color) !important; opacity: .4; }
 
     /* Badges de severidad */
     .badge-baja    { background:#1d4ed8;color:#ffffff;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600; }
@@ -389,16 +389,16 @@ st.markdown("""
     .badge-alta    { background:#b91c1c;color:#ffffff;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600; }
     .badge-critica { background:#6d28d9;color:#ffffff;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600; }
 
-    /* Separador de sección: texto negro, acento azul acero y línea negra */
+    /* Separador de sección: azul acero visible en claro y oscuro */
     .section-header {
-        font-size: 16px; font-weight: 700; color: #0B0B0B;
-        border-left: 4px solid #111111; padding: 6px 0 6px 12px; margin: 20px 0 12px;
-        background: rgba(255, 255, 255, 0.75);
-        border-radius: 0 8px 8px 0;
+        font-size: 16px; font-weight: 700; color: #4F7FA8;
+        border-left: 4px solid #4F7FA8; padding: 6px 0 6px 12px; margin: 20px 0 12px;
+        background: transparent;
+        border-radius: 0;
     }
 
-    /* Barra lateral blanca con borde negro */
-    [data-testid="stSidebar"] { background: #FFFFFF; border-right: 2px solid #111111; }
+    /* Barra lateral adaptada al modo claro/oscuro */
+    [data-testid="stSidebar"] { border-right: 2px solid var(--text-color); }
 
     /* Quita la "sombra/fantasma" al cambiar de pestaña: Streamlit atenúa
        los elementos stale a opacity 0.33 con un fade de 1s. Lo forzamos
@@ -759,11 +759,10 @@ if pagina == "Tiempo Real":
         # Parámetros reestructurados titlefont -> title=dict(font=...)
         fig_combined.update_layout(
             paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-            font_color="#0B0B0B", margin=dict(l=0, r=0, t=10, b=0),
+             margin=dict(l=0, r=0, t=10, b=0),
             xaxis=dict(showgrid=False),
             yaxis=dict(
                 title=dict(text="Voltaje (V)", font=dict(color="#4F7FA8")), 
-                gridcolor="#111111", 
                 tickfont=dict(color="#4F7FA8")
             ),
             yaxis2=dict(
@@ -831,12 +830,12 @@ if pagina == "Tiempo Real":
             marker=dict(color="#ef4444", size=14, symbol="star", line=dict(color="#111111", width=1)),
             text=[f"Pico {pico:02d}:00"],
             textposition="top center",
-            textfont=dict(color="#0B0B0B"),
+            textfont=dict(color="#E0A800"),
             hoverinfo="skip",
         ))
         fig_risk.update_layout(
             paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-            font_color="#0B0B0B", height=320, margin=dict(l=0, r=0, t=30, b=0),
+             height=320, margin=dict(l=0, r=0, t=30, b=0),
             xaxis=dict(
                 title="Hora (Venezuela)",
                 tickmode="array",
@@ -847,8 +846,7 @@ if pagina == "Tiempo Real":
             yaxis=dict(
                 title="Índice de riesgo (0-100)",
                 range=[0, 105],
-                gridcolor="#111111",
-            ),
+                    ),
             showlegend=False,
             bargap=0.25,
         )
@@ -949,8 +947,8 @@ elif pagina == "Histórico":
         fig_v.add_hline(y=120, line_dash="dot", line_color="#22c55e", annotation_text="Nominal")
         fig_v.update_layout(
             paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-            font_color="#0B0B0B", height=300, margin=dict(l=0, r=0, t=10, b=0),
-            xaxis=dict(showgrid=False), yaxis=dict(gridcolor="#111111"),
+             height=300, margin=dict(l=0, r=0, t=10, b=0),
+            xaxis=dict(showgrid=False), yaxis=dict(),
             legend=dict(orientation="h", yanchor="bottom", y=1.02),
         )
         st.plotly_chart(fig_v, width='stretch')
@@ -966,7 +964,7 @@ elif pagina == "Histórico":
             )
             fig_p.update_layout(
                 paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-                font_color="#0B0B0B", height=280, margin=dict(l=0, r=0, t=10, b=0),
+                 height=280, margin=dict(l=0, r=0, t=10, b=0),
                 coloraxis_showscale=False, showlegend=False,
             )
             st.plotly_chart(fig_p, width='stretch')
@@ -984,9 +982,9 @@ elif pagina == "Histórico":
             fig_t.add_hline(y=5, line_dash="dash", line_color="#f59e0b", annotation_text="Umbral de Alerta (5%)")
             fig_t.update_layout(
                 paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-                font_color="#0B0B0B", height=280, margin=dict(l=0, r=0, t=10, b=0),
+                 height=280, margin=dict(l=0, r=0, t=10, b=0),
                 yaxis_title="% anomalías", xaxis=dict(showgrid=False),
-                yaxis=dict(gridcolor="#111111"),
+                yaxis=dict(),
             )
             st.plotly_chart(fig_t, width='stretch')
 
@@ -1062,9 +1060,9 @@ elif pagina == "Consumo":
             )
             fig_daily.update_layout(
                 paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-                font_color="#0B0B0B", height=280, margin=dict(l=0, r=0, t=10, b=0),
+                 height=280, margin=dict(l=0, r=0, t=10, b=0),
                 coloraxis_showscale=False,
-                xaxis=dict(showgrid=False), yaxis=dict(gridcolor="#111111"),
+                xaxis=dict(showgrid=False), yaxis=dict(),
             )
             st.plotly_chart(fig_daily, width='stretch')
         else:
@@ -1081,9 +1079,9 @@ elif pagina == "Consumo":
             )
             fig_hourly.update_layout(
                 paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-                font_color="#0B0B0B", height=280, margin=dict(l=0, r=0, t=10, b=0),
+                 height=280, margin=dict(l=0, r=0, t=10, b=0),
                 coloraxis_showscale=False,
-                xaxis=dict(dtick=1, showgrid=False), yaxis=dict(gridcolor="#111111"),
+                xaxis=dict(dtick=1, showgrid=False), yaxis=dict(),
             )
             st.plotly_chart(fig_hourly, width='stretch')
         else:
@@ -1174,8 +1172,8 @@ elif pagina == "Incidencias":
         )
         fig_inc.update_layout(
             paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-            font_color="#0B0B0B", height=280, margin=dict(l=0, r=0, t=10, b=0),
-            xaxis=dict(showgrid=False), yaxis=dict(gridcolor="#111111"),
+             height=280, margin=dict(l=0, r=0, t=10, b=0),
+            xaxis=dict(showgrid=False), yaxis=dict(),
             legend=dict(orientation="h", yanchor="bottom", y=1.02),
         )
         st.plotly_chart(fig_inc, width='stretch')
