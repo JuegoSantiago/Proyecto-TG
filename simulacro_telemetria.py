@@ -1,7 +1,7 @@
 import requests
 import time
 
-API_URL = "https://proyecto-production-bb60.up.railway.app/api/v1/telemetry"
+API_URL = "https://proyecto-tg-production.up.railway.app/api/v1/telemetry"
 DEVICE_ID = 1
 
 valores_normales = [

@@ -142,7 +142,7 @@ def print_result(sample: dict, anomaly_type: str, resultado: dict | None) -> Non
     print(f"{GRAY}[{ts}]{RESET} {reading}  {color}{flag}  score={score:.3f}  {tipo_ia}{RESET}  {GRAY}{label}{RESET}")
 
 
-DEFAULT_HOST = "https://proyecto-production-bb60.up.railway.app"
+DEFAULT_HOST = "https://proyecto-tg-production.up.railway.app"
 
 
 def run(host: str, device_id: int, interval: float, max_samples: int) -> None:

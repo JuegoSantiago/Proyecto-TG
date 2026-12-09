@@ -36,13 +36,14 @@ load_dotenv()
 # ── Configuración de página 
 st.set_page_config(
     page_title="IoT Anomaly Monitor",
-    page_icon="chart_with_upwards_trend",
+    page_icon="💡",
     layout="wide",
     initial_sidebar_state="expanded",
 )
 
 # ── Constantes configurables 
 API_BASE = os.getenv("API_BASE", "http://localhost:8000")
+LOGO_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "logo_bombilla_s.svg")
 
 # Leer la base de datos desde las variables de entorno orientadas a PostgreSQL
 DATABASE_URL = os.getenv("DATABASE_URL")
@@ -430,6 +431,9 @@ if _qp_token and not st.session_state.token:
 # ── Login / Register page ─────────────────────────────────────────────────────
 
 if not st.session_state.token:
+    _lc1, _lc2, _lc3 = st.columns([2, 1, 2])
+    with _lc2:
+        st.image(LOGO_PATH, width=110)
     st.title("Inicio de Sesión")
 
     if not st.session_state.forgot_mode:
@@ -513,7 +517,7 @@ if not st.session_state.token:
 # ── Sidebar ───────────────────────────────────────────────────────────────────
 
 with st.sidebar:
-    st.image("https://img.icons8.com/fluency/96/circuit.png", width=64)
+    st.image(LOGO_PATH, width=72)
     st.title("IoT Monitor")
     st.caption(f"Usuario: {st.session_state.user.get('username', '')}")
     if st.button("Cerrar Sesión"):

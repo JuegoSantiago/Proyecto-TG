@@ -419,7 +419,7 @@ class MainActivity : Activity() {
     companion object {
         private const val TAG = "IoTWebView"
         private const val APP_URL = "https://lot-santiago.streamlit.app/"
-        private const val API_BASE = "https://proyecto-production-bb60.up.railway.app"
+        private const val API_BASE = "https://proyecto-tg-production.up.railway.app"
         private const val PREFS_NAME = "iot_monitor"
         private const val KEY_TOKEN = "jwt_token"
 

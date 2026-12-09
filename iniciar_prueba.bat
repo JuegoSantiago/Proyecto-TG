@@ -39,7 +39,7 @@ start "IoT Dashboard" cmd /k "%PY% -m streamlit run dashboard.py"
 ping -n 6 127.0.0.1 >nul
 
 echo [3/3] Iniciando Simulador (dispositivo 1, cada 3s -> Railway produccion) ...
-start "IoT Simulador" cmd /k "%PY% scripts\simulador_realista.py --host https://proyecto-production-bb60.up.railway.app --device 1 --interval 3"
+start "IoT Simulador" cmd /k "%PY% scripts\simulador_realista.py --host https://proyecto-tg-production.up.railway.app --device 1 --interval 3"
 
 echo.
 echo ========================================================
@@ -48,7 +48,7 @@ echo ========================================================
 echo    Backend:   http://localhost:8000
 echo    Docs API:  http://localhost:8000/docs
 echo    Dashboard: http://localhost:8501
-echo    Simulador: https://proyecto-production-bb60.up.railway.app
+echo    Simulador: https://proyecto-tg-production.up.railway.app
 echo.
 echo    Registrate/ingresa en el Dashboard para ver los datos.
 echo    Para detener: cerra las 3 ventanas o ejecuta

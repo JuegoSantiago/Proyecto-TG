@@ -6,7 +6,7 @@ const char* WIFI_SSID      = "TU_WIFI_SSID";
 const char* WIFI_PASSWORD  = "TU_WIFI_PASSWORD";
 
 // ─── API ───────────────────────────────────────────────────
-const char* API_BASE_URL   = "https://proyectosantiagotg-production.up.railway.app";
+const char* API_BASE_URL   = "https://proyecto-tg-production.up.railway.app";
 const int   DEVICE_ID      = 1;
 
 // ─── Pines ADC ─────────────────────────────────────────────
