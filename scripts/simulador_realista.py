@@ -145,13 +145,16 @@ def print_result(sample: dict, anomaly_type: str, resultado: dict | None) -> Non
 DEFAULT_HOST = "https://proyecto-tg-production.up.railway.app"
 
 
-def run(host: str, device_id: int, interval: float, max_samples: int) -> None:
+def run(host: str, device_id: int, interval: float, max_samples: int,
+        normal_only: bool = False, duration: float = 0.0) -> None:
     host = host.rstrip("/")
     print(f"\n{BOLD}{CYAN}━━━  Simulador IoT Realista (Sustentado)  ━━━{RESET}")
     print(f"  Backend : {host}")
     print(f"  Dispositivo ID: {device_id}")
     print(f"  Intervalo: {interval}s")
     print(f"  Muestras: {'∞' if max_samples == 0 else max_samples}")
+    print(f"  Modo: {'SOLO NORMAL' if normal_only else 'mixto (con anomalías)'}")
+    print(f"  Duración: {'∞' if duration <= 0 else f'{duration/3600:.1f} h'}")
     print(f"{CYAN}{'─' * 70}{RESET}\n")
 
     sent = 0
@@ -161,11 +164,18 @@ def run(host: str, device_id: int, interval: float, max_samples: int) -> None:
     estado_actual = "normal"
     muestras_restantes_estado = 0
 
+    t0 = time.monotonic()
+
     try:
         while max_samples == 0 or sent < max_samples:
+            # Cortar al alcanzar la duración configurada
+            if duration and (time.monotonic() - t0) >= duration:
+                print(f"\n{CYAN}Duración alcanzada ({duration/3600:.1f} h). {sent} muestras enviadas.{RESET}")
+                break
+
             # Si el estado terminó su duración, elegimos el siguiente bloque de datos
             if muestras_restantes_estado <= 0:
-                estado_actual = pick_anomaly_type()
+                estado_actual = "normal" if normal_only else pick_anomaly_type()
                 if estado_actual == "normal":
                     # Los bloques normales duran un tiempo corto antes de volver a evaluar
                     muestras_restantes_estado = random.randint(3, 7)
@@ -194,8 +204,11 @@ def main() -> None:
     parser.add_argument("--device",   type=int, default=1,             help="ID del dispositivo")
     parser.add_argument("--interval", type=float, default=3,           help="Segundos entre envíos")
     parser.add_argument("--max",      type=int, default=0,             help="Máximo de muestras (0 = infinito)")
+    parser.add_argument("--normal-only", action="store_true",          help="Enviar solo muestras normales (sin anomalías)")
+    parser.add_argument("--duration", type=float, default=0,           help="Duración máxima en segundos (0 = sin límite)")
     args = parser.parse_args()
-    run(args.host, args.device, args.interval, args.max)
+    run(args.host, args.device, args.interval, args.max,
+        normal_only=args.normal_only, duration=args.duration)
 
 
 if __name__ == "__main__":
