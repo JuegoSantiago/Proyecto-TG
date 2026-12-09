@@ -15,6 +15,14 @@ from datetime import datetime
 
 import requests
 
+# Fuerza UTF-8 en consola (Windows cp1252 rompe los símbolos ✓/✗/━)
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
+
+
 # ── Parámetros eléctricos de referencia (ANSI C84.1 / 120 V / 60 Hz) ─────────
 
 VOLTAJE_NOMINAL = 120.0
@@ -134,7 +142,11 @@ def print_result(sample: dict, anomaly_type: str, resultado: dict | None) -> Non
     print(f"{GRAY}[{ts}]{RESET} {reading}  {color}{flag}  score={score:.3f}  {tipo_ia}{RESET}  {GRAY}{label}{RESET}")
 
 
+DEFAULT_HOST = "https://proyecto-production-bb60.up.railway.app"
+
+
 def run(host: str, device_id: int, interval: float, max_samples: int) -> None:
+    host = host.rstrip("/")
     print(f"\n{BOLD}{CYAN}━━━  Simulador IoT Realista (Sustentado)  ━━━{RESET}")
     print(f"  Backend : {host}")
     print(f"  Dispositivo ID: {device_id}")
@@ -178,7 +190,7 @@ def run(host: str, device_id: int, interval: float, max_samples: int) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Simulador de telemetría IoT")
-    parser.add_argument("--host",     default="http://localhost:8000", help="URL del backend FastAPI")
+    parser.add_argument("--host",     default=DEFAULT_HOST, help="URL del backend FastAPI (default: Railway producción)")
     parser.add_argument("--device",   type=int, default=1,             help="ID del dispositivo")
     parser.add_argument("--interval", type=float, default=3,           help="Segundos entre envíos")
     parser.add_argument("--max",      type=int, default=0,             help="Máximo de muestras (0 = infinito)")

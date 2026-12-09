@@ -5,12 +5,6 @@
  * SCT-013   → Corriente (RMS)
  * POST JSON → API Railway cada 3 segundos
  *
- * Conexiones:
- *   ZMPT101B VCC  → ESP32 5V (VIN)
- *   ZMPT101B GND  → ESP32 GND
- *   ZMPT101B OUT  → ESP32 GPIO 34  (con divisor resistivo si es necesario)
- *   SCT-013   SIG → ESP32 GPIO 35  (+ circuito de bias a 1.65V)
- *   SCT-013   GND → ESP32 GND
  */
 
 #include <WiFi.h>

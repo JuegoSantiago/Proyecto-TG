@@ -247,3 +247,10 @@ android/captures/
 android/.externalNativeBuild/
 android/.cxx/
 *.iml
+
+# Archivos temporales de Word / Office
+~$*
+~WRL*.tmp
+
+# Archivo basura generado por el simulador
+/Railway
